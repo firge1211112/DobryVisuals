@@ -441,3 +441,30 @@ public class DobryVisuals {
         @Override
         public void drawScreen(int mx, int my, float t) {
             drawDefaultBackground()
+            drawDefaultBackground();
+            drawCenteredString(fontRenderer, "DobryVisuals §7Recode 1.0.2", width / 2, 6, accent());
+            super.drawScreen(mx, my, t);
+            int x = width / 2 - 100;
+            for (int i = 0; i < 3; i++) {
+                int y = 134 + i * 14, shift = 16 - i * 8;
+                if (Mouse.isButtonDown(0) && mx >= x && mx <= x + 200 && my >= y && my < y + 12)
+                    rgb = rgb & ~(255 << shift) | (int) ((mx - x) * 255 / 200) << shift;
+                int v = rgb >> shift & 255;
+                drawRect(x, y + 5, x + 200, y + 7, 0x60FFFFFF);
+                drawRect(x, y + 5, x + v * 200 / 255, y + 7, 0xFF000000 | 255 << shift);
+                drawRect(x + v * 200 / 255 - 2, y + 1, x + v * 200 / 255 + 2, y + 11, -1);
+                drawString(fontRenderer, "RGB".substring(i, i + 1), x - 12, y + 2, -1);
+            }
+            drawRect(x + 210, 134, x + 248, 174, accent());
+        }
+
+        @Override
+        public void onGuiClosed() {
+            cfg.get("color", "rgb", 0).set(rgb);
+            cfg.save();
+        }
+
+        @Override
+        public boolean doesGuiPauseGame() { return false; }
+    }
+}
