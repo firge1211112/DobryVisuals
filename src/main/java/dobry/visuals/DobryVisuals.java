@@ -440,7 +440,7 @@ public class DobryVisuals {
 
         @Override
         public void drawScreen(int mx, int my, float t) {
-            drawDefaultBackground()
+            drawDefaultBackground();
             drawDefaultBackground();
             drawCenteredString(fontRenderer, "DobryVisuals §7Recode 1.0.2", width / 2, 6, accent());
             super.drawScreen(mx, my, t);
