@@ -104,10 +104,9 @@ public class Plus {
             e.getResolution().getScaledHeight() / 2.0 + 14, Gfx.accent());
     }
 
-    // Меню в стиле консоли: первый тап выбирает, второй открывает
+    // Главное меню
     static class PsMenu extends GuiScreen {
         final boolean configs;
-        int selected = 0;
         String message = "";
 
         PsMenu(boolean configs) { this.configs = configs; }
@@ -120,45 +119,29 @@ public class Plus {
 
         @Override
         public void drawScreen(int mx, int my, float ticks) {
-            drawGradientRect(0, 0, width, height, 0xFF001A4D, 0xFF000308);
-            long t = System.currentTimeMillis();
-            for (int i = 0; i < 40; i++) {
-                double x = (i * 97 + t / (40.0 + i % 7 * 10)) % width;
-                double y = height * .6 + Math.sin(t / 1500.0 + i) * 30 + i % 9 * 6;
-                Gfx.round(x, y, 2, 2, 1, 0x50FFFFFF);
-            }
-            Gfx.text("DobryVisuals §7Remaster 1.0.4", 12, 10, 0xFFFFFF);
-            String time = new java.text.SimpleDateFormat("HH:mm").format(new Date());
-            Gfx.text(time, width - Gfx.width(time) - 12, 10, 0xFFFFFF);
+            drawGradientRect(0, 0, width, height, 0xFF15101F, 0xFF050508);
+            String title = "DOBRY VISUALS";
+            Gfx.text(title, (width - Gfx.width(title)) / 2.0, height / 2 - 78, Gfx.accent());
             String[] names = tiles();
-            int x = width / 2 - 140;
             for (int i = 0; i < names.length; i++) {
-                int size = i == selected ? 60 : 46;
-                if (i == selected) Gfx.round(x - 2, height / 2 - size / 2 - 2, size + 4, size + 4, 10, 0xFFFFFFFF);
-                Gfx.round(x, height / 2 - size / 2, size, size, 8, i == selected ? Gfx.accent() : 0xB0203050);
-                Gfx.text(names[i], x + (size - Gfx.width(names[i])) / 2.0, height / 2 - 4, 0xFFFFFF);
-                x += size + 8;
+                int y = height / 2 - 60 + i * 24;
+                boolean hover = Math.abs(mx - width / 2) <= 70 && my >= y && my < y + 20;
+                Gfx.round(width / 2 - 70, y, 140, 20, 5, hover ? Gfx.accent() : 0xA0201C2E);
+                Gfx.text(names[i], (width - Gfx.width(names[i])) / 2.0, y + 6, 0xFFFFFF);
             }
-            Gfx.text(message, (width - Gfx.width(message)) / 2.0, height / 2 + 46, 0xFFFFFF);
-            Gfx.text("UID: " + uid(), 12, height - 18, 0xAAAAAA);
+            Gfx.text(message, (width - Gfx.width(message)) / 2.0, height / 2 + 64, 0xFFFFFF);
+            Gfx.text("UID: " + uid(), 12, height - 14, 0xAAAAAA);
         }
 
         @Override
         protected void mouseClicked(int mx, int my, int button) {
-            int x = width / 2 - 140;
             for (int i = 0; i < tiles().length; i++) {
-                int size = i == selected ? 60 : 46;
-                if (mx >= x && mx <= x + size && Math.abs(my - height / 2) <= size / 2) {
-                    if (i != selected) {
-                        selected = i;
-                        sound(SoundEvents.BLOCK_NOTE_CHIME, 1.4F);
-                    } else {
-                        sound(SoundEvents.BLOCK_NOTE_BELL, 1F);
-                        press(i);
-                    }
+                int y = height / 2 - 60 + i * 24;
+                if (Math.abs(mx - width / 2) <= 70 && my >= y && my < y + 20) {
+                    sound(SoundEvents.BLOCK_NOTE_CHIME, 1.4F);
+                    press(i);
                     return;
                 }
-                x += size + 8;
             }
         }
 
